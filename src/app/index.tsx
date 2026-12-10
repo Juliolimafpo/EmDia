@@ -7,10 +7,16 @@ import Button from "../components/button";
 import { useState } from "react";
 import MedicineCard from "../components/medicineCard";
 
-
+import { useWater } from "../context/WaterContext";
 
 export default function Home() {
   const [status, setStatus] = useState<"pending" | "taken">("pending");
+  const { consumido, meta, registrar, ultimoVolume } = useWater();
+
+  const porcentagem = Math.min(Math.round((consumido / meta) * 100), 100);
+
+  const faltam = Math.max(meta - consumido, 0);
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
@@ -18,6 +24,7 @@ export default function Home() {
           <Text style={styles.brand}>Emdia</Text>
           <Text style={styles.date}>Ter, 18 Nov</Text>
         </View>
+
         <Text style={styles.Title}>Olá, Marina ☀</Text>
         <Text style={styles.subtitle}>Um cuidade de cada vez</Text>
       </View>
@@ -27,14 +34,27 @@ export default function Home() {
           <Droplet size={22} color="#2B74C4" />
           <Text style={styles.textWater}>Água de hoje</Text>
         </View>
+
         <View style={styles.cardBody}>
-          <Text style={styles.textAmount}>1.200 </Text>
-          <Text style={styles.textLimit}>/</Text>
-          <Text style={styles.textLimit}> 2000</Text>
+          <Text style={styles.textAmount}>
+            {consumido.toLocaleString("pt-BR")}
+          </Text>
+          <Text style={styles.textLimit}>
+            / {meta.toLocaleString("pt-BR")} ml
+          </Text>
         </View>
-        <Text style={styles.textProgress}>60% da meta • faltam 800ml</Text>
-        <Button title="Registrar Agua" onPress={() => {}} variant="water" />
+
+        <Text style={styles.textProgress}>
+          {porcentagem}% da meta · faltam {faltam} ml
+        </Text>
+
+        <Button
+          title={`Registrar +${ultimoVolume} ml`}
+          onPress={() => registrar(ultimoVolume)}
+          variant="water"
+        />
       </Card>
+
       <MedicineCard
         variant={status}
         name="Losartana"
@@ -42,15 +62,15 @@ export default function Home() {
         time="14:00"
         onTake={() => setStatus("taken")}
       />
+
       <View style={styles.note}>
         <Check size={20} color={colors.textSecondary} />
         <Text style={styles.noteText}>
-          Metas e horários informados por você.{"\n"}Seus registros, todos em um
-          só lugar.
+          Metas e horários informados por você.{"\n"}
+          Seus registros, todos em um só lugar.
         </Text>
       </View>
     </SafeAreaView>
-    
   );
 }
 
@@ -61,9 +81,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     gap: 18,
   },
-  header: {
-    gap: 5,
-  },
+  header: { gap: 5 },
   headerTop: {
     flexDirection: "row",
     justifyContent: "space-between",

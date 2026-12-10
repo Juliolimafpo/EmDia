@@ -18,8 +18,16 @@ const variants: Record<
   Variant,
   { label: string; accent: string; badgeBg: string }
 > = {
-  pending: { label: "Pendente", accent: colors.primary, badgeBg: "#EEF2F4" },
-  taken: { label: "Tomado", accent: "#6B7C85", badgeBg: "#E6F4F1" },
+  pending: {
+    label: "Pendente",
+    accent: colors.primary,
+    badgeBg: "#EEF2F4",
+  },
+  taken: {
+    label: "Tomado",
+    accent: "#6B7C85",
+    badgeBg: "#E6F4F1",
+  },
 };
 
 export default function MedicineCard({
@@ -67,7 +75,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E5E7EB",
   },
-  row: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
+  row: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 12,
+  },
   icon: {
     width: 40,
     height: 40,
@@ -76,14 +88,29 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  info: { flex: 1, gap: 2 },
-  name: { fontSize: 16, fontWeight: "600" },
-  dose: { fontSize: 13, color: colors.textSecondary },
-  time: { fontSize: 13, fontWeight: "600" },
+  info: {
+    flex: 1,
+    gap: 2,
+  },
+  name: {
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  dose: {
+    fontSize: 13,
+    color: colors.textSecondary,
+  },
+  time: {
+    fontSize: 13,
+    fontWeight: "600",
+  },
   badge: {
     borderRadius: 6,
     paddingVertical: 3,
     paddingHorizontal: 8,
   },
-  badgeText: { fontSize: 12, color: colors.textSecondary },
+  badgeText: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
 });
